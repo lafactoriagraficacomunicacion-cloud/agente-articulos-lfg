@@ -1,0 +1,25 @@
+name: Blog Agent - Artículo quincenal
+
+on:
+  schedule:
+    # Se ejecuta el día 1 y el día 16 de cada mes a las 08:00 UTC (aprox. cada 15 días).
+    - cron: "0 8 1,16 * *"
+  workflow_dispatch: {}
+
+permissions:
+  issues: write
+
+jobs:
+  create-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Crear issue de artículo quincenal
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: "Artículo quincenal",
+              body: "@claude Escribe un artículo de blog de unas 800 palabras sobre tendencias de diseño gráfico y marketing digital para pymes, en tono profesional y cercano. Sugiere también una descripción de imagen de portada ideal (no la generes, solo descríbela en detalle)."
+            });
